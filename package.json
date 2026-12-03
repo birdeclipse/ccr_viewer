@@ -1,0 +1,17 @@
+{
+  "name": "ccr-viewer",
+  "description": "Schematic viewer for the driving path of one net of a channel-connected region",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "dev": "bun demo/index.html",
+    "build": "bun build src/index.ts --outdir dist --format esm",
+    "check": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

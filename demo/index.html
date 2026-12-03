@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CCR viewer demo</title>
+    <style>
+      :root { color-scheme: light dark; font: 13px system-ui, sans-serif; }
+      body { margin: 0; height: 100vh; display: grid; grid-template: auto 1fr auto / 1fr 340px; }
+      header, footer { grid-column: 1 / -1; padding: 6px 12px; min-height: 1.4em; }
+      header span { opacity: 0.7; margin-left: 12px; }
+      #view { min-width: 0; min-height: 0; padding: 12px; }
+      textarea { font: 11px ui-monospace, Menlo, monospace; resize: none; border: 0; border-left: 1px solid GrayText; padding: 8px; }
+
+      body.gallery { display: block; height: auto; padding: 0 16px 16px; }
+      .gallery section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+      .gallery figure { margin: 0; padding: 8px; border: 1px solid color-mix(in srgb, GrayText 40%, transparent); }
+      .gallery figcaption { font-weight: 600; margin-bottom: 4px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <select id="sample" aria-label="Sample"></select>
+      <a href="?all">All samples</a>
+      <span>Ctrl/Cmd + wheel zooms. Hover a net to find its pins. Click a device or net to select it. Edit the JSON to redraw.</span>
+    </header>
+    <div id="view"></div>
+    <textarea id="json" spellcheck="false" aria-label="Dump JSON"></textarea>
+    <footer id="status"></footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
